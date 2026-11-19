@@ -973,6 +973,17 @@
     .split--flip > :not(.photo):not(h2) { grid-column: 2; }
     .split--flip > h2 { grid-column: 1 / -1; }
     .split--flip > .photo { grid-column: 1; }
+    /* Juliana 19.11.: kuva oli iso ja tekstiä vähän, joten tekstin alle jäi tyhjää. Matalampi kuva, teksti keskelle sen viereen. */
+    .split--keski > .split-teksti { grid-row: 2; align-self: center; }
+    .split--keski > .split-teksti .lead { font-size: 1.6rem; line-height: 1.45; margin-top: 0; }
+    .split--keski > .photo {
+      grid-row: 2;
+      aspect-ratio: 4 / 3;
+      height: auto;
+      min-height: 0;
+      align-self: center;
+      object-position: 50% 45%;
+    }
 
     .pillars {
       max-width: none;
@@ -1449,10 +1460,12 @@
   </section>
 
   <section aria-labelledby="h-muistot">
-    <div class="wrap split">
+    <div class="wrap split split--keski">
       <h2 id="h-muistot">Lapsellesi turvaa ja parhaat muistot</h2>
-      <p class="lead lead--italic">Lapsesi parhaat muistot syntyvät lapsuuden kodissa – ja sinä luot sen tunnelman.</p>
-      <p>Lapset aistivat kaiken, ja me haluamme olla heille paras mahdollinen malli. Täällä yhteisössä kuljemme kohti sitä keskeneräisinä ja epätäydellisinä, mutta selkeällä päämäärällä. Yksi askel päivässä riittää.</p>
+      <div class="split-teksti">
+        <p class="lead lead--italic">Lapsesi parhaat muistot syntyvät lapsuuden kodissa – ja sinä luot sen tunnelman.</p>
+        <p>Lapset aistivat kaiken, ja me haluamme olla heille paras mahdollinen malli. Täällä yhteisössä kuljemme kohti sitä keskeneräisinä ja epätäydellisinä, mutta selkeällä päämäärällä. Yksi askel päivässä riittää.</p>
+      </div>
       <!-- Kuvapankkikuva (väliaikainen). Lähde: https://www.pexels.com/photo/mother-and-daughter-faces-together-18251000/ (Pexels-lisenssi, vapaa kaupalliseen käyttöön). -->
       <img class="photo photo--portrait" src="/klubi/img/rauha-otsat-yhdessa.jpg" width="1200" height="1500" loading="lazy" decoding="async" alt="Äiti ja tytär nojaavat otsat vastakkain ja hymyilevät rauhallisesti.">
     </div>
