@@ -674,48 +674,6 @@
   </div>
 </section>
 
-<!-- ═══════════════ @component: TaysikuuNollaukset (tulevat maksuttomat nollaushetket) ═══════════════
-     Päivämäärät: muokkaa vain data-end/data-start -attribuutteja ja näkyvää tekstiä.
-     Mennyt tilaisuus piiloutuu automaattisesti klo 21.30 Suomen aikaa (data-end).
-     Älä koskaan laita Zoom-linkkiä tälle julkiselle sivulle. -->
-<section id="nollaushetket" class="tk-section" data-component="TaysikuuNollaukset" aria-labelledby="tk-title">
-  <!-- Taustakuva: Linda Xu, Moonlit Moments (Unsplash / Wikimedia Commons), CC0 1.0.
-       Pienet kiekot: NASA/JPL/USGS Galileo PIA00405 ja NASA Apollo 13 AS13-60-8703, public domain. -->
-  <div class="tk-sky" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="kuvat/taysikuu-yo.webp">
-      <img src="kuvat/taysikuu-yo.jpg" alt="" width="2400" height="1200" decoding="async">
-    </picture>
-  </div>
-  <div class="tk-veil" aria-hidden="true"></div>
-  <div class="tk-wrap">
-    <p class="tk-eyebrow"><span></span> Täydenkuun aikaan <span></span></p>
-    <h2 id="tk-title" class="tk-title">Maksuttomat Täydenkuun nollaushetket Zoomissa</h2>
-    <p class="tk-lead">Kokoonnumme Zoomissa aina täydenkuun päivänä klo 21.00, noin 30 minuuttia, maksutta.</p>
-
-    <ul class="tk-list" data-tk-list>
-      <li class="tk-item" data-end="2026-11-24T21:30:00+02:00">
-        <span class="tk-date"><picture><source type="image/webp" srcset="kuvat/taysikuu-kiekko-c.webp"><img class="tk-moon-thumb" src="kuvat/taysikuu-kiekko-c.jpg" width="36" height="36" alt="" aria-hidden="true"></picture><span>ti 24.11.2026 klo 21.00</span></span>
-        <a class="tk-btn" href="https://hengittava-aiti.fi/nollaushetki/#ilmoittaudu" aria-label="Ilmoittaudu täydenkuun nollaushetkeen ti 24.11.2026 klo 21.00">Ilmoittaudu</a>
-      </li>
-      <li class="tk-item" data-end="2026-12-16T21:30:00+02:00">
-        <span class="tk-date"><picture><source type="image/webp" srcset="kuvat/taysikuu-kiekko-b.webp"><img class="tk-moon-thumb" src="kuvat/taysikuu-kiekko-b.jpg" width="36" height="36" alt="" aria-hidden="true"></picture><span>ke 16.12.2026 klo 21.00</span></span>
-        <a class="tk-btn" href="https://hengittava-aiti.fi/nollaushetki/#ilmoittaudu" aria-label="Ilmoittaudu täydenkuun nollaushetkeen ke 16.12.2026 klo 21.00">Ilmoittaudu</a>
-      </li>
-      <li class="tk-item" data-end="2027-01-22T21:30:00+02:00">
-        <span class="tk-date"><picture><source type="image/webp" srcset="kuvat/taysikuu-kiekko-a.webp"><img class="tk-moon-thumb" src="kuvat/taysikuu-kiekko-a.jpg" width="36" height="36" alt="" aria-hidden="true"></picture><span>pe 22.1.2027 klo 21.00</span></span>
-        <a class="tk-btn" href="https://hengittava-aiti.fi/nollaushetki/#ilmoittaudu" aria-label="Ilmoittaudu täydenkuun nollaushetkeen pe 22.1.2027 klo 21.00">Ilmoittaudu</a>
-      </li>
-      <li class="tk-item" data-end="2027-02-20T21:30:00+02:00">
-        <span class="tk-date"><picture><source type="image/webp" srcset="kuvat/taysikuu-kiekko-b.webp"><img class="tk-moon-thumb" src="kuvat/taysikuu-kiekko-b.jpg" width="36" height="36" alt="" aria-hidden="true"></picture><span>la 20.2.2027 klo 21.00</span></span>
-        <a class="tk-btn" href="https://hengittava-aiti.fi/nollaushetki/#ilmoittaudu" aria-label="Ilmoittaudu täydenkuun nollaushetkeen la 20.2.2027 klo 21.00">Ilmoittaudu</a>
-      </li>
-    </ul>
-    <p class="tk-empty" data-tk-empty hidden>Uudet päivät julkaistaan pian. Seuraa @hengittava_aiti, niin kuulet ensimmäisten joukossa.</p>
-    <p class="tk-note" data-tk-note>Zoom-linkki tulee sähköpostiisi ilmoittautumisen jälkeen.</p>
-  </div>
-</section>
-
 <!-- ═══════════════ @component: MusicList + SignupForm ═══════════════ -->
 <section id="musiikki" data-component="MusicSignup" class="py-14 md:py-20 bg-paper-warm">
   <div class="max-w-6xl mx-auto px-5 sm:px-6">
@@ -1013,47 +971,5 @@
   document.getElementById('year').textContent = String(new Date().getFullYear());
 })();
 </script>
-<script>
-/* TaysikuuNollaukset: piilota menneet tilaisuudet (data-end on Suomen aikaa,
-   aikavyöhyke mukana ISO-merkkijonossa). Esikatselu toiseen hetkeen: ?at=2026-10-10T12:00:00+03:00 */
-(function () {
-  var list = document.querySelector('[data-tk-list]');
-  if (!list) return;
-  var now = Date.now();
-  try {
-    var at = new URLSearchParams(window.location.search).get('at');
-    if (at && !isNaN(Date.parse(at))) now = Date.parse(at);
-  } catch (e) {}
-  var items = list.querySelectorAll('[data-end]');
-  var first = null;
-  for (var i = 0; i < items.length; i++) {
-    var end = Date.parse(items[i].getAttribute('data-end'));
-    if (!isNaN(end) && end <= now) {
-      items[i].hidden = true;
-      items[i].style.display = 'none';
-      continue;
-    }
-    if (!first) first = items[i];
-  }
-  if (first) {
-    first.classList.add('is-next');
-    var label = first.querySelector('.tk-date > span:last-child');
-    if (label && !label.querySelector('.tk-next')) {
-      var badge = document.createElement('span');
-      badge.className = 'tk-next';
-      badge.textContent = 'Seuraava';
-      label.appendChild(badge);
-    }
-  } else {
-    list.hidden = true;
-    list.style.display = 'none';
-    var empty = document.querySelector('[data-tk-empty]');
-    if (empty) empty.hidden = false;
-    var note = document.querySelector('[data-tk-note]');
-    if (note) note.hidden = true;
-  }
-})();
-</script>
-<script src="/nollaus-banneri.js" defer></script>
 </body>
 </html>

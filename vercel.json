@@ -85,8 +85,11 @@
       "dest": "/nollaushetki/kiitos/index.html"
     },
     {
-      "src": "/nollaushetki/?",
-      "dest": "/nollaushetki/index.html"
+      "src": "^/nollaushetki/?$",
+      "status": 302,
+      "headers": {
+        "Location": "/"
+      }
     },
     {
       "src": "/minun-tarinani/?",
