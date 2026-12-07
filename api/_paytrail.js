@@ -1,8 +1,8 @@
 const crypto = require('node:crypto');
 
 const PRODUCT = {
-  name: 'Hermosto Reset — 21 päivää',
-  description: 'Kohti levollisempaa arkea, rauhallisempaa vanhemmuutta ja vahvempaa sinua.',
+  name: 'Hermosto Reset – 21 askelta kohti levollisempaa arkea',
+  description: '21 päivän digitaalinen opas äidille, joka kaipaa arkeen pysähtymistä, hengitystä ja lempeää rakennetta.',
   productCode: 'HR21',
   amount: 2900,
   vatPercentage: Number(process.env.PAYTRAIL_VAT_PERCENTAGE || '25.5'),
